@@ -1,0 +1,99 @@
+@startuml
+!pragma layout smetana
+skinparam classAttributeIconSize 0
+skinparam defaultFontName "Microsoft JhengHei"
+skinparam defaultFontSize 15
+skinparam shadowing false
+skinparam classBorderColor #555555
+skinparam backgroundColor #FFFFFF
+hide circle
+hide empty members
+title 社團活動報名系統 類別圖（spec v1.0）
+
+class RegistrationSystem {
+  - activities : ArrayList<Activity>
+  - registrations : ArrayList<Registration>
+  + addActivity(activity : Activity) : void
+  + register(participant : Participant, activityId : String) : RegistrationResult
+  + cancel(participant : Participant, activityId : String) : RegistrationResult
+  + listLines(activityId : String) : ArrayList<String>
+  + listLines(participant : Participant) : ArrayList<String>
+  + printList(activityId : String) : void
+  + printList(participant : Participant) : void
+  + getRemainingSeats(activityId : String) : int
+  + countActiveRegistrations(participant : Participant) : int
+}
+
+abstract class Activity <<abstract>> {
+  - id : String
+  - name : String
+  - capacity : int
+  + {abstract} getTypeName() : String
+  + {abstract} getBaseFee() : int
+  + {abstract} getRefundPercent() : int
+  + calculateFee(participant : Participant) : int
+  + calculateRefund(paidFee : int) : int
+  + getLabel() : String
+}
+
+class Lecture {
+  + getTypeName() : String
+  + getBaseFee() : int
+  + getRefundPercent() : int
+}
+class Camp {
+  + getTypeName() : String
+  + getBaseFee() : int
+  + getRefundPercent() : int
+}
+class Trip {
+  + getTypeName() : String
+  + getBaseFee() : int
+  + getRefundPercent() : int
+}
+
+interface Participant <<interface>> {
+  + getId() : String
+  + getName() : String
+  + getTypeName() : String
+  + getDiscountPercent() : int
+  + getMaxActivities() : int
+}
+
+class ClubMember {
+  - id : String
+  - name : String
+}
+class Guest {
+  - id : String
+  - name : String
+}
+
+class Registration {
+  - paidFee : int
+  - cancelled : boolean
+  - refund : int
+  + isActive() : boolean
+  + cancel(refundAmount : int) : void
+  + isFor(someone : Participant, activityId : String) : boolean
+}
+
+class RegistrationResult {
+  - success : boolean
+  - message : String
+  - amount : int
+}
+
+Activity <|-- Lecture
+Activity <|-- Camp
+Activity <|-- Trip
+Participant <|.. ClubMember
+Participant <|.. Guest
+
+RegistrationSystem "1" o-- "*" Activity
+RegistrationSystem "1" *-- "*" Registration
+Registration "*" --> "1" Activity
+Registration "*" --> "1" Participant
+RegistrationSystem ..> RegistrationResult : 建立
+Activity ..> Participant : 算折扣時使用
+@enduml
