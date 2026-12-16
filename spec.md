@@ -124,7 +124,7 @@ java -cp out DemoScenario
 | 規格裡的句子 | 設計 | 理由 |
 |---|---|---|
 | 「報名費與退費比例**依活動種類**」（R1） | 抽象類別 `Activity`，`Lecture`、`Camp`、`Trip` 各自覆寫報名費與退費百分比；計算公式寫在父類別 | 公式相同、數字不同；新增一種活動只要多寫一個子類別，`RegistrationSystem` 不用改 |
-| 「折扣與上限**依身分**」（R2） | 介面 `Participant`，`ClubMember`、`Guest` 實作 | 兩者沒有共同程式碼要繼承，只是都要回答「打幾折、最多報幾場」 |
+| 「折扣與上限**依身分**」（R2） | 介面 `Participant`，`ClubMember`、`Guest` 實作 | `RegistrationSystem` 只需要報名者回答「是誰、打幾折、最多報幾場」，用介面當參數型態即可（同第 9 週秤重範例）；兩者只重複 `id`、`name` 兩個簡單欄位與取值方法，重複的量很小，因此不另建共同父類別 |
 | 「已取消的報名保留紀錄」（R8） | `Registration` 用 `cancelled` 標記，不從清單刪除 | 查詢某人時才能列出已取消的報名；但找「有效報名」時一定要檢查 `isActive()`，否則會重複退費（AC-2.7） |
 | 「查詢活動名單」與「查詢某人」（US-3） | `listLines(String)` 與 `listLines(Participant)` 過載，`printList` 同理 | 同一個動作、不同查詢條件，用同一個名稱 |
 
