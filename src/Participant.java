@@ -18,6 +18,6 @@ public interface Participant {
     // getDiscountPercent：付原價的幾 %。90 代表打 9 折，100 代表原價。
     int getDiscountPercent();
 
-    // getMaxActivities：同時最多可以報名幾場（只算有效的報名）。
+    // getMaxActivities：同時最多可以報名幾場（已取消的不算）。
     int getMaxActivities();
 }
