@@ -8,7 +8,7 @@ skinparam classBorderColor #555555
 skinparam backgroundColor #FFFFFF
 hide circle
 hide empty members
-title 社團活動報名系統 類別圖（spec v1.0）
+title 社團活動報名系統 類別圖（spec v1.1）
 
 class RegistrationSystem {
   - activities : ArrayList<Activity>
@@ -21,7 +21,8 @@ class RegistrationSystem {
   + printList(activityId : String) : void
   + printList(participant : Participant) : void
   + getRemainingSeats(activityId : String) : int
-  + countActiveRegistrations(participant : Participant) : int
+  + countRegistrations(participant : Participant) : int
+  + getRegistrationCount() : int
 }
 
 abstract class Activity <<abstract>> {
@@ -71,10 +72,6 @@ class Guest {
 
 class Registration {
   - paidFee : int
-  - cancelled : boolean
-  - refund : int
-  + isActive() : boolean
-  + cancel(refundAmount : int) : void
   + isFor(someone : Participant, activityId : String) : boolean
 }
 

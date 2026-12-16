@@ -18,7 +18,7 @@ public class AcceptanceCheck {
     private static final Participant HUA = new Guest("G001", "李小華");
 
     public static void main(String[] args) {
-        System.out.println("=== 社團活動報名系統 驗收檢查（spec v1.0）===");
+        System.out.println("=== 社團活動報名系統 驗收檢查（spec v1.1）===");
         ac11();
         ac12();
         ac13();
@@ -107,7 +107,7 @@ public class AcceptanceCheck {
         check("AC-1.3", "重複報名被拒絕",
                 !result.isSuccess()
                         && result.getMessage().equals("拒絕：王小明 已報名 TALK-01")
-                        && system.getActiveRegistrationCount() == 1);
+                        && system.getRegistrationCount() == 1);
     }
 
     // AC-1.4：活動額滿被拒絕，報名筆數不變。
@@ -118,7 +118,7 @@ public class AcceptanceCheck {
         check("AC-1.4", "額滿被拒絕",
                 !result.isSuccess()
                         && result.getMessage().equals("拒絕：TRIP-01 已額滿")
-                        && system.getActiveRegistrationCount() == 1);
+                        && system.getRegistrationCount() == 1);
     }
 
     // AC-1.5：社員第 3 場成功、第 4 場被拒絕；非社員第 2 場被拒絕。
@@ -136,7 +136,7 @@ public class AcceptanceCheck {
                         && fourth.getMessage().equals("拒絕：王小明 已達報名上限 3 場")
                         && !guestSecond.isSuccess()
                         && guestSecond.getMessage().equals("拒絕：李小華 已達報名上限 1 場")
-                        && system.getActiveRegistrationCount() == 4);
+                        && system.getRegistrationCount() == 4);
     }
 
     // AC-1.6：活動不存在被拒絕。
@@ -146,7 +146,7 @@ public class AcceptanceCheck {
         check("AC-1.6", "查無活動被拒絕",
                 !result.isSuccess()
                         && result.getMessage().equals("拒絕：查無活動 XX-99")
-                        && system.getActiveRegistrationCount() == 0);
+                        && system.getRegistrationCount() == 0);
     }
 
     // AC-1.7：同時額滿又達上限，依 R5 先回報額滿。
@@ -235,7 +235,7 @@ public class AcceptanceCheck {
                         && result.getMessage().equals("拒絕：王小明 沒有報名 CAMP-01")
                         && result.getAmount() == 0
                         && linesEqual(system.listLines(MING), new String[] {
-                            "CAMP-01 營隊「寒假程式營」｜王小明（社員）｜已取消，退費 900 元"
+                            "王小明 目前沒有報名紀錄"
                         }));
     }
 
@@ -281,15 +281,14 @@ public class AcceptanceCheck {
                 linesEqual(system.listLines("XX-99"), new String[] {"拒絕：查無活動 XX-99"}));
     }
 
-    // AC-3.5：查詢某人時列出已取消的報名。
+    // AC-3.5：查詢某人時不列出已取消的報名。
     private static void ac35() {
         RegistrationSystem system = newSystem();
         system.register(MING, "TALK-01");
         system.cancel(MING, "TALK-01");
         system.register(MING, "CAMP-01");
-        check("AC-3.5", "查詢某人時列出已取消的報名與退費",
+        check("AC-3.5", "查詢某人時不列出已取消的報名",
                 linesEqual(system.listLines(MING), new String[] {
-                    "TALK-01 講座「AI 入門講座」｜王小明（社員）｜已取消，退費 90 元",
                     "CAMP-01 營隊「寒假程式營」｜王小明（社員）｜實付 1800 元"
                 }));
     }
