@@ -1,4 +1,7 @@
 out/
 .DS_Store
-.idea/
+.idea/*
+!.idea/misc.xml
+!.idea/modules.xml
 *.iml
+!club-registration.iml

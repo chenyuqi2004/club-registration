@@ -1,10 +1,10 @@
 // 社團活動報名系統
-// 對應規格：spec.md 的全部驗收條件（AC）。每個 acXX 方法對應一條 AC。
+// 對應規格：Spec.md 的全部驗收條件（AC）。每個 acXX 方法對應一條 AC。
 
 import java.util.ArrayList;
 
 // 類別：AcceptanceCheck（驗收檢查程式）
-// 意義：把 spec.md 的每一條 AC 寫成一段檢查，執行後逐條印出 PASS 或 FAIL，最後印出通過幾條。
+// 意義：把 Spec.md 的每一條 AC 寫成一段檢查，執行後逐條印出 PASS 或 FAIL，最後印出通過幾條。
 // 作用：程式改過之後，重新執行這支程式，看全部 AC 是否仍然 PASS。
 //       每條 AC 的「前提／操作／預期」對應方法裡的三段；預期寫成一個 true／false 條件。
 // 注意：每條 AC 都建立一個全新的 RegistrationSystem，讓每條檢查互不影響。
@@ -12,7 +12,7 @@ public class AcceptanceCheck {
     private static int passed = 0;
     private static int total = 0;
 
-    // 驗收用人員（spec.md 第 3 節）。
+    // 驗收用人員（Spec.md 第 3 節）。
     private static final Participant MING = new ClubMember("M001", "王小明");
     private static final Participant MEI = new ClubMember("M002", "林小美");
     private static final Participant HUA = new Guest("G001", "李小華");
@@ -53,7 +53,7 @@ public class AcceptanceCheck {
         }
     }
 
-    // newSystem：建立驗收用的標準活動清單（spec.md 第 3 節）。
+    // newSystem：建立驗收用的標準活動清單（Spec.md 第 3 節）。
     private static RegistrationSystem newSystem() {
         RegistrationSystem system = new RegistrationSystem();
         system.addActivity(new Lecture("TALK-01", "AI 入門講座", 30));
